@@ -1,2 +1,0 @@
-# asteroids
-an asteroids game
