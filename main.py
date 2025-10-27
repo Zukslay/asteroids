@@ -37,6 +37,10 @@ def main():
             if object.collision(player1):
                 print("Game over!")
                 exit()
+            for object2 in shots:
+                if object.collision(object2):
+                    object.split()
+                    object2.kill()
 
         pygame.display.flip()
 
