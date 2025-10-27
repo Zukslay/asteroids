@@ -1,4 +1,4 @@
-import pygame, player, asteroid,asteroidfield
+import pygame, player, asteroid, asteroidfield, shot
 from constants import *
 
 
@@ -8,9 +8,11 @@ def main():
     updatables = pygame.sprite.Group()
     drawables = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     player.Player.containers = (updatables, drawables)
     asteroid.Asteroid.containers = (updatables, drawables, asteroids)
     asteroidfield.AsteroidField.containers = (updatables)
+    shot.Shot.containers = (shots,drawables,updatables)
 
     asteroid_f = asteroidfield.AsteroidField()
     player1 = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 20)
