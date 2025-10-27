@@ -1,18 +1,44 @@
-import pygame
+import pygame, player, asteroid,asteroidfield
 from constants import *
 
+
 def main():
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            return
-
     pygame.init()
+    
+    updatables = pygame.sprite.Group()
+    drawables = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    player.Player.containers = (updatables, drawables)
+    asteroid.Asteroid.containers = (updatables, drawables, asteroids)
+    asteroidfield.AsteroidField.containers = (updatables)
 
+    asteroid_f = asteroidfield.AsteroidField()
+    player1 = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 20)
+
+    Clock = pygame.time.Clock()
+    dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     
     while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return
+
         screen.fill("black")
+
+        for object in drawables:
+            object.draw(screen)
+
+        updatables.update(dt)
+
+        for object in asteroids:
+            if object.collision(player1):
+                print("Game over!")
+                exit()
+
         pygame.display.flip()
+
+        dt = Clock.tick(60) / 1000
     
 
 
